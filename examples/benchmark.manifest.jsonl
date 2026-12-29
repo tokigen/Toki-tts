@@ -1,0 +1,3 @@
+{"wav": "../tests/fixtures/en_command.wav", "language": "en", "expect": "kitchen light", "intent": "kitchen light on", "note": "fixture"}
+{"wav": "../tests/fixtures/ru_command.wav", "language": "ru", "expect": "свет", "intent": "light on (ru fixture)"}
+{"wav": "../tests/fixtures/uk_command.wav", "language": "uk", "expect": "світло", "intent": "light on (uk fixture)"}

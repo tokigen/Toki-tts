@@ -1,0 +1,19 @@
+# Toki household hotwords for TinyASR context biasing (one phrase per line).
+# The recognizer uses at most the first 64 phrases, in order: areas and the
+# words your household actually says first, rarer device names after that.
+# Generate your own from the Toki entity inventory:
+#   python3 tools/generate_hotwords.py /homeassistant/entity_inventory.csv \
+#       --extra "Jenn,Mike,Toki" -o hotwords.txt
+# Put the file under /share or /media and set the add-on option `context_file`.
+Living Room
+Bedroom
+Kitchen
+Office
+Study
+Garage
+Entry
+Front Door
+Mike's Lamp
+Jenn's Lamp
+master bedroom blinds
+living room blinds
