@@ -6,7 +6,7 @@ RUN apk add --no-cache curl musl-dev
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
-RUN cargo build --release --locked && strip target/release/tinyasr-wyoming
+RUN cargo build --release && strip target/release/tinyasr-wyoming
 # the model files come from the tinyasr commit Cargo.lock pins
 RUN rev=$(sed -n 's|.*tinyasr?rev=\([0-9a-f]*\)#.*|\1|p' Cargo.lock) \
     && test -n "$rev" && mkdir -p /out/models \
