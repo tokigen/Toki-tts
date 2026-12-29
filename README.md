@@ -1,4 +1,4 @@
-# tinyasr for Home Assistant — Toki edition
+# tinyasr for Home Assistant — Toki edition ("TokiASR")
 
 A [Home Assistant](https://www.home-assistant.io/) add-on that runs [tinyasr](https://github.com/dkaraush/tinyasr)
 as a [Wyoming](https://github.com/OHF-Voice/wyoming) speech-to-text service for Assist, forked from
@@ -42,6 +42,12 @@ Then install **tinyasr**; see its [documentation](tinyasr/DOCS.md).
   `entity_inventory.csv` (areas first, then your `--extra` names, then commandable devices).
 - `tools/benchmark.py` compares this server against stock TinyASR and Whisper on your own recorded
   commands: pass rate of the phrase your parser needs, plus latency. See `examples/benchmark.manifest.jsonl`.
+
+**Field trial (2026-12-29, Toki pipeline, whole/beam 4/no context):** decode 88–319 ms after the last
+audio chunk on Echo Dot recordings; STT stage ~0.08 s after speech end in the Assist trace, vs
+faster-whisper's 0.36–0.66 s — with several Whisper misses/garbles the same session. Downstream
+stages (cloud fallback chat answers, BLE device wake-ups) still dominate perceived latency; this
+server only owns the STT slice (see `tinyasr/CHANGELOG.md` 0.4.1).
 - Startup validates pauses/beam/context score and warns (instead of silently misbehaving) when context
   biasing is configured with greedy beam 1.
 

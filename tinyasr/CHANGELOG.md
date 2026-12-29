@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.1
+
+- Docs/packaging only (code unchanged from 0.4.0). Records the first field trial on the
+  Toki pipeline (2026-12-29): whole mode, beam 4, no context biasing, via a manual
+  Wyoming entry. Measured on Echo Dot audio: decode 88–319 ms after the last chunk;
+  STT stage ~0.08 s after speech end in the pipeline trace, vs faster-whisper
+  0.36–0.66 s (plus Whisper misses/garbles the same session). Context biasing remains
+  opt-in and benchmark-gated — in testing, generated 16–64 phrase files flipped a
+  correct fixture word while a single narrow phrase was harmless.
+
 ## 0.4.0
 
 - Fork for Toki (`tokigen/toki-tts`): ported to the current tinyasr core (pinned

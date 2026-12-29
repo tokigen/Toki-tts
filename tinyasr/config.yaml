@@ -1,5 +1,5 @@
 name: tinyasr
-version: 0.4.0
+version: 0.4.1
 slug: tinyasr
 description: Light speech to text for Assist with tinyasr and Toki household context biasing (en, ru, uk, es, it, pt, fa, km, uz)
 url: https://github.com/tokigen/toki-tts
