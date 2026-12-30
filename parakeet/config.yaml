@@ -1,0 +1,22 @@
+name: Parakeet STT (TokiASR)
+version: 0.1.0
+slug: parakeet
+description: NVIDIA Parakeet TDT 0.6B v3 speech to text for Assist (Wyoming, int8 CPU, multilingual model)
+url: https://github.com/tokigen/toki-tts
+arch:
+  - amd64
+  - aarch64
+image: ghcr.io/tokigen/{arch}-addon-parakeet
+init: false
+startup: services
+discovery:
+  - wyoming
+watchdog: tcp://[HOST]:10300
+resources:
+  memory_limit: 3GB
+options:
+  threads: 4
+  debug_logging: false
+schema:
+  threads: int(1,8)
+  debug_logging: bool

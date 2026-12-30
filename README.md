@@ -48,6 +48,14 @@ audio chunk on Echo Dot recordings; STT stage ~0.08 s after speech end in the As
 faster-whisper's 0.36–0.66 s — with several Whisper misses/garbles the same session. Downstream
 stages (cloud fallback chat answers, BLE device wake-ups) still dominate perceived latency; this
 server only owns the STT slice (see `tinyasr/CHANGELOG.md` 0.4.1).
+
+## Second add-on in this repo: Parakeet STT
+
+`parakeet/` is a separate add-on serving NVIDIA Parakeet TDT 0.6B v3 (int8, sherpa-onnx) over
+Wyoming. In the same three-way benchmark (identical trimmed audio), Parakeet produced **zero**
+empty transcripts where TinyASR blanked 3/10 short clips, matched Whisper's accuracy, and decoded
+short clips in 52–136 ms — at ~1.5 GB RAM resident. Released independently on `parakeet-v*` tags
+(`.github/workflows/parakeet-release.yml`); see `parakeet/DOCS.md` before installing on a small host.
 - Startup validates pauses/beam/context score and warns (instead of silently misbehaving) when context
   biasing is configured with greedy beam 1.
 
