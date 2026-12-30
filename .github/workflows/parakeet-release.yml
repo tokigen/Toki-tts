@@ -1,5 +1,7 @@
 name: Parakeet Release
 
+# refreshed: 2026-12-30
+
 on:
   push:
     tags: ["parakeet-v*"]
